@@ -852,7 +852,6 @@ button { font: inherit; color: inherit; }
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
   padding: 12px 14px;
   background: rgba(255, 255, 255, .94);
@@ -860,7 +859,35 @@ button { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--linea);
 }
 
-.detalle__barra .sello { position: static; box-shadow: none; }
+.detalle__barra .sello { position: static; box-shadow: none; margin-left: auto; }
+
+/* Regresar al catálogo desde la ficha: siempre visible, arriba a la izquierda. */
+.detalle__regresar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 8px 14px 8px 11px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.detalle__regresar:hover { background: var(--arena); border-color: var(--tinta); }
+
+.detalle__regresar svg { flex: 0 0 auto; }
+
+@media (max-width: 359px) {
+  .detalle__regresar { padding: 8px 11px 8px 9px; font-size: 12px; gap: 4px; }
+  .detalle__barra .sello { padding: 5px 8px; font-size: 10px; letter-spacing: .06em; }
+}
 
 .dialogo__ver-propiedades {
   padding: 8px 12px;
