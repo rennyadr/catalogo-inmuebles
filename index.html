@@ -4,28 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Geraldine Barrios · Inmuebles en venta y alquiler</title>
-  <meta name="description" content="Apartamentos, casas y townhouses en venta y alquiler en Caracas y Miranda. Mira la ficha de cada inmueble y escríbeme por WhatsApp.">
+  <meta name="description" content="Apartamentos, casas y casas adosadas en venta y alquiler en Caracas y Miranda. Mira la ficha de cada inmueble y escríbeme por WhatsApp.">
   <meta name="theme-color" content="#15181d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315181d'/%3E%3Cpath d='M18 34l14-12 14 12v14H18z' fill='%23f7f4ee'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
+  <div class="precargador" id="precargador" role="status" aria-live="polite" aria-label="Cargando el catálogo">
+    <span class="precargador__sello" aria-hidden="true">GB</span>
+    <p class="precargador__texto">Cargando el catálogo...</p>
+    <span class="precargador__indicador" aria-hidden="true"></span>
+  </div>
+
   <header class="cabecera">
     <div class="contenedor cabecera__fila">
-      <a class="marca" href="#catalogo" aria-label="Ir al catálogo">
-        <span class="marca__sello" id="marca-sello" aria-hidden="true">GB</span>
+      <div class="marca">
+        <a class="marca__sello" id="marca-sello" href="#catalogo" aria-label="Ir al catálogo">GB</a>
         <span class="marca__texto">
-          <span class="marca__nombre" id="marca-nombre">Geraldine Barrios</span>
+          <button class="marca__nombre" id="marca-nombre" type="button" data-redes-toggle aria-controls="redes-desplegable" aria-expanded="false" aria-label="Mostrar redes de Geraldine Barrios">Geraldine Barrios</button>
           <span class="marca__rol" id="marca-rol">Asesora inmobiliaria</span>
         </span>
-      </a>
-      <button class="boton-lista" id="abrir-lista" type="button" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l1 18-7-4-7 4z"/></svg>
-        <span class="boton-lista__texto">Mi lista</span>
-        <span class="contador" id="contador" aria-live="polite">0</span>
-      </button>
+      </div>
+      <div class="acciones-cabecera">
+        <button class="boton-propiedades" id="ver-propiedades" type="button" aria-label="Ver propiedades" title="Ver propiedades">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg>
+          <span class="boton-propiedades__texto">Ver propiedades</span>
+        </button>
+        <button class="boton-lista" id="abrir-lista" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l1 18-7-4-7 4z"/></svg>
+          <span class="boton-lista__texto">Mi lista</span>
+          <span class="contador" id="contador" aria-live="polite">0</span>
+        </button>
+      </div>
     </div>
+    <div class="contenedor redes-desplegable" id="redes-desplegable" role="group" aria-label="Redes de Geraldine" hidden></div>
   </header>
 
   <section class="portada">
@@ -34,7 +47,8 @@
     <div class="contenedor portada__texto">
       <p class="etiqueta" id="portada-etiqueta">Venta y alquiler · Caracas y Miranda</p>
       <h1 class="portada__titulo" id="portada-titulo">El espacio donde empieza tu próxima etapa</h1>
-      <p class="portada__bajada" id="portada-bajada">Apartamentos, casas y townhouses revisados uno por uno. Abre la ficha que te guste y escríbeme por WhatsApp.</p>
+      <p class="portada__bajada" id="portada-bajada">Apartamentos, casas y casas adosadas revisados uno por uno. Abre la ficha que te guste y escríbeme por WhatsApp.</p>
+      <div class="portada__redes" id="portada-redes" role="group" aria-label="Redes de Geraldine" hidden></div>
     </div>
   </section>
 
@@ -73,7 +87,7 @@
         <span class="asesora__sello" id="asesora-sello" aria-hidden="true">GB</span>
         <div class="asesora__texto">
           <p class="asesora__etiqueta" id="asesora-etiqueta">Tu asesora</p>
-          <h2 class="asesora__nombre" id="asesora-nombre">Geraldine Barrios</h2>
+          <h2 class="asesora__nombre"><button id="abrir-redes-bloque" type="button" data-redes-toggle aria-controls="redes-desplegable" aria-expanded="false" aria-label="Mostrar redes de Geraldine Barrios"><span id="asesora-nombre">Geraldine Barrios</span></button></h2>
           <p class="asesora__cargo" id="asesora-cargo">Asesora inmobiliaria de Re/Max VIP Chacao</p>
           <p class="asesora__nota" id="asesora-nota" hidden></p>
         </div>
