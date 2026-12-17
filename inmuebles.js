@@ -1,10 +1,25 @@
 /* =========================================================================
    DATOS DEL CATÁLOGO  ·  Este es el único archivo que hay que editar
-   para cambiar inmuebles, precios, textos o el número de WhatsApp.
+   para cambiar inmuebles, precios, estados, textos o el número de WhatsApp.
    =========================================================================
-   Cada inmueble es un bloque entre llaves { ... }. Para agregar uno,
-   copia un bloque completo, pégalo debajo del último y cambia los datos.
+   Cada inmueble es un bloque entre llaves { ... }. Para agregar uno, copia
+   un bloque completo, pégalo debajo del último y cambia los datos.
    Ojo con las comas: entre bloques va coma, y el último no lleva.
+
+   Campos de cada inmueble:
+     id          identificador interno, no se muestra (ej. "gb-101")
+     codigo      código corto que sí se ve y va en el mensaje de WhatsApp
+     titulo      nombre del inmueble
+     tipo        Apartamento · Casa · Townhouse · Anexo · Estudio · Oficina
+     operacion   "Venta" o "Alquiler"
+     estado      "Disponible", "Reservado", "Vendido", "Alquilado"
+                 o "No disponible". Los que no están disponibles salen con
+                 el botón de WhatsApp apagado.
+     precio      solo el número, sin puntos ni símbolo (ej. 78000 o 850)
+     habitaciones, banos, metros, zona, ciudad, descripcion
+     fotos       lista de enlaces o rutas locales como "img/foto.jpg".
+                 La primera foto es la principal.
+     destacado   true para que salga primero mientras esté disponible
    ========================================================================= */
 
 window.CATALOGO = {
@@ -13,36 +28,51 @@ window.CATALOGO = {
     nombre: "Geraldine Barrios",
     rol: "Asesora inmobiliaria",
     sello: "GB",                        // las iniciales del cuadro de arriba
-    // Número que recibe la lista: solo dígitos, con código de país (ej. 584121234567).
-    // Vacío = el visitante elige a quién enviarlo. Para el catálogo real, ponlo aquí.
+    // Número que recibe los mensajes: solo dígitos, con código de país.
     whatsapp: "584127059771",
     telefono: "",                       // como se muestra en pantalla (ej. "+58 412-123-4567")
     simboloMoneda: "$",
 
     portada: {
       foto: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=75",
-      etiqueta: "Venta · Caracas y Miranda",
+      etiqueta: "Venta y alquiler · Caracas y Miranda",
       titulo: "El espacio donde empieza tu próxima etapa",
-      bajada: "Apartamentos, casas y townhouses revisados uno por uno. Arma tu lista y envíamela por WhatsApp."
+      bajada: "Apartamentos, casas y townhouses revisados uno por uno. Abre la ficha que te guste y escríbeme por WhatsApp."
     },
 
     pie: "Catálogo de demostración: los inmuebles, precios y fotos son de ejemplo. Los precios están en dólares y pueden cambiar sin previo aviso."
   },
 
-  /* Rangos del filtro de precio. "max": null significa "sin tope". */
-  rangosPrecio: [
-    { etiqueta: "Todos los precios", min: 0, max: null },
-    { etiqueta: "Hasta $50.000", min: 0, max: 50000 },
-    { etiqueta: "$50.000 a $100.000", min: 50000, max: 100000 },
-    { etiqueta: "$100.000 a $150.000", min: 100000, max: 150000 },
-    { etiqueta: "Más de $150.000", min: 150000, max: null }
-  ],
+  /* Rangos del filtro de precio. Hay una lista para cada operación:
+     "todas" se usa cuando no se eligió venta ni alquiler.
+     "max": null significa "sin tope". */
+  rangosPrecio: {
+    todas: [
+      { etiqueta: "Todos los precios", min: 0, max: null },
+      { etiqueta: "Hasta $1.000", min: 0, max: 1000 },
+      { etiqueta: "$1.000 a $50.000", min: 1000, max: 50000 },
+      { etiqueta: "$50.000 a $100.000", min: 50000, max: 100000 },
+      { etiqueta: "$100.000 a $150.000", min: 100000, max: 150000 },
+      { etiqueta: "Más de $150.000", min: 150000, max: null }
+    ],
+    venta: [
+      { etiqueta: "Todos los precios de venta", min: 0, max: null },
+      { etiqueta: "Hasta $50.000", min: 0, max: 50000 },
+      { etiqueta: "$50.000 a $100.000", min: 50000, max: 100000 },
+      { etiqueta: "$100.000 a $150.000", min: 100000, max: 150000 },
+      { etiqueta: "Más de $150.000", min: 150000, max: null }
+    ],
+    alquiler: [
+      { etiqueta: "Todos los precios de alquiler", min: 0, max: null },
+      { etiqueta: "Hasta $400 al mes", min: 0, max: 400 },
+      { etiqueta: "$400 a $700 al mes", min: 400, max: 700 },
+      { etiqueta: "$700 a $1.200 al mes", min: 700, max: 1200 },
+      { etiqueta: "Más de $1.200 al mes", min: 1200, max: null }
+    ]
+  },
 
   /* ---------------------------------------------------------------------
      INMUEBLES
-     tipo: Apartamento · Casa · Townhouse · Anexo (puedes inventar otros)
-     fotos: la primera es la principal. Acepta enlaces o rutas locales
-            como "img/mi-foto.jpg" (las fotos locales van en la carpeta img).
      --------------------------------------------------------------------- */
   inmuebles: [
     {
@@ -51,6 +81,7 @@ window.CATALOGO = {
       titulo: "Apartamento luminoso en El Cafetal",
       tipo: "Apartamento",
       operacion: "Venta",
+      estado: "Disponible",
       precio: 78000,
       habitaciones: 2,
       banos: 2,
@@ -71,6 +102,7 @@ window.CATALOGO = {
       titulo: "Casa familiar con jardín en Charallave",
       tipo: "Casa",
       operacion: "Venta",
+      estado: "Disponible",
       precio: 125000,
       habitaciones: 3,
       banos: 3,
@@ -91,6 +123,7 @@ window.CATALOGO = {
       titulo: "Apartamento con vista en Los Chorros",
       tipo: "Apartamento",
       operacion: "Venta",
+      estado: "Reservado",
       precio: 148000,
       habitaciones: 3,
       banos: 2,
@@ -111,6 +144,7 @@ window.CATALOGO = {
       titulo: "Townhouse en Los Teques",
       tipo: "Townhouse",
       operacion: "Venta",
+      estado: "Disponible",
       precio: 96000,
       habitaciones: 3,
       banos: 3,
@@ -131,6 +165,7 @@ window.CATALOGO = {
       titulo: "Quinta con piscina en San Antonio de los Altos",
       tipo: "Casa",
       operacion: "Venta",
+      estado: "Vendido",
       precio: 185000,
       habitaciones: 4,
       banos: 4,
@@ -151,6 +186,7 @@ window.CATALOGO = {
       titulo: "Estudio remodelado en La Candelaria",
       tipo: "Apartamento",
       operacion: "Venta",
+      estado: "Disponible",
       precio: 42000,
       habitaciones: 1,
       banos: 1,
@@ -171,6 +207,7 @@ window.CATALOGO = {
       titulo: "Anexo independiente en Charallave",
       tipo: "Anexo",
       operacion: "Venta",
+      estado: "Disponible",
       precio: 38000,
       habitaciones: 1,
       banos: 1,
@@ -191,6 +228,7 @@ window.CATALOGO = {
       titulo: "Penthouse con terraza en Colinas de Bello Monte",
       tipo: "Apartamento",
       operacion: "Venta",
+      estado: "Disponible",
       precio: 165000,
       habitaciones: 3,
       banos: 3,
@@ -202,6 +240,69 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1590788519418-13477cec9650?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?auto=format&fit=crop&q=75"
+      ],
+      destacado: false
+    },
+    {
+      id: "gb-109",
+      codigo: "GB-109",
+      titulo: "Apartamento amoblado en La Trinidad",
+      tipo: "Apartamento",
+      operacion: "Alquiler",
+      estado: "Disponible",
+      precio: 850,
+      habitaciones: 2,
+      banos: 2,
+      metros: 88,
+      zona: "La Trinidad",
+      ciudad: "Caracas",
+      descripcion: "Amoblado y listo para entrar: sala, comedor, cocina equipada, dos habitaciones y dos baños. Incluye un puesto de estacionamiento y condominio. Cerca de colegios y del acceso a la Prados del Este.",
+      fotos: [
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=75",
+        "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&q=75",
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=75"
+      ],
+      destacado: true
+    },
+    {
+      id: "gb-110",
+      codigo: "GB-110",
+      titulo: "Apartamento en Los Palos Grandes",
+      tipo: "Apartamento",
+      operacion: "Alquiler",
+      estado: "Alquilado",
+      precio: 1200,
+      habitaciones: 3,
+      banos: 2,
+      metros: 120,
+      zona: "Los Palos Grandes",
+      ciudad: "Caracas",
+      descripcion: "Tres habitaciones con balcón hacia la calle, cocina con desayunador y cuarto de servicio. Edificio con vigilancia y dos puestos de estacionamiento. A pocos minutos del Parque del Este.",
+      fotos: [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=75",
+        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&q=75",
+        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=75"
+      ],
+      destacado: false
+    },
+    {
+      id: "gb-111",
+      codigo: "GB-111",
+      titulo: "Estudio en Sabana Grande",
+      tipo: "Apartamento",
+      operacion: "Alquiler",
+      estado: "Disponible",
+      precio: 380,
+      habitaciones: 1,
+      banos: 1,
+      metros: 42,
+      zona: "Sabana Grande",
+      ciudad: "Caracas",
+      descripcion: "Estudio con cocina abierta, baño completo y closet amplio. Edificio con ascensor, vigilancia y servicio de agua. A dos cuadras del metro, ideal para una persona sola.",
+      fotos: [
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=75",
+        "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&q=75",
+        "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=75"
       ],
       destacado: false
     }
