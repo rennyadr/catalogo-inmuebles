@@ -114,6 +114,12 @@ Ese enlace abre el catálogo con la ficha de ese inmueble ya abierta, así que
 sirve para mandarlo por WhatsApp, Instagram o donde sea. Dentro de la ficha hay
 un botón **Copiar** que copia el enlace exacto.
 
+Arriba a la izquierda de la ficha está el botón **Regresar** (con una flecha).
+Cierra la ficha, borra el código de la dirección y deja al visitante en la
+grilla del catálogo, sin que tenga que usar el botón atrás del navegador. El
+botón se ve igual en teléfono y en computadora, y la barra queda fija arriba
+mientras se recorre la ficha.
+
 Si cambias el `codigo` de un inmueble, cambia también su enlace. Los enlaces
 viejos dejan de funcionar.
 
