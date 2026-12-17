@@ -15,7 +15,7 @@ window.CATALOGO = {
     sello: "GB",                        // las iniciales del cuadro de arriba
     // Número que recibe la lista: solo dígitos, con código de país (ej. 584121234567).
     // Vacío = el visitante elige a quién enviarlo. Para el catálogo real, ponlo aquí.
-    whatsapp: "",
+    whatsapp: "584127059771",
     telefono: "",                       // como se muestra en pantalla (ej. "+58 412-123-4567")
     simboloMoneda: "$",
 
