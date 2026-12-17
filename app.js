@@ -220,6 +220,7 @@
       inm.titulo,
       "Zona: " + zonaTexto(inm),
       "Precio: " + textoPrecio(inm) + " (" + inm.operacionClave.toLowerCase() + ")",
+      "Enlace: " + urlAbsoluta(enlaceInmueble(inm)),
       "",
       "¿Sigue disponible para una visita?"
     ].join("\n");
@@ -228,7 +229,8 @@
   function mensajeLista() {
     var items = estado.lista.map(buscar).filter(Boolean);
     var lineas = items.map(function (inm, i) {
-      return (i + 1) + ". " + inm.codigo + " · " + inm.titulo + " (" + zonaTexto(inm) + "): " + textoPrecio(inm);
+      return (i + 1) + ". " + inm.codigo + " · " + inm.titulo + " (" + zonaTexto(inm) + "): " + textoPrecio(inm) +
+        "\nEnlace: " + urlAbsoluta(enlaceInmueble(inm));
     });
     var totales = {};
     items.forEach(function (inm) {
@@ -288,28 +290,9 @@
     return texto;
   }
 
-  function pintarPresentacion() {
-    var caja = document.getElementById("asesora-caja");
-    if (!caja) return;
-
+  function botonesRedes() {
     var p = marca.presentacion || {};
     var redes = p.redes || {};
-
-    var poner = function (id, valor) {
-      var nodo = document.getElementById(id);
-      if (nodo && valor) nodo.textContent = valor;
-    };
-    poner("asesora-sello", p.sello || marca.sello);
-    poner("asesora-etiqueta", p.etiqueta);
-    poner("asesora-nombre", p.nombre || marca.nombre);
-    poner("asesora-cargo", p.cargo || marca.rol);
-
-    var nota = document.getElementById("asesora-nota");
-    if (nota) {
-      nota.textContent = p.nota || "";
-      nota.hidden = !p.nota;
-    }
-
     var botones = [];
     var numero = String(redes.whatsapp || marca.whatsapp || "").replace(/\D/g, "");
     if (numero) {
@@ -325,14 +308,47 @@
     if (instagram) botones.push({ clase: "instagram", etiqueta: "Instagram", url: instagram, icono: ICONOS.instagram });
     var tiktok = enlaceSocial(redes.tiktok);
     if (tiktok) botones.push({ clase: "tiktok", etiqueta: "TikTok", url: tiktok, icono: ICONOS.tiktok });
+    return botones;
+  }
 
-    var contenedor = document.getElementById("asesora-redes");
-    if (!contenedor) return;
-    contenedor.innerHTML = botones.map(function (b) {
-      return '<a class="asesora__red asesora__red--' + b.clase + '" href="' + esc(b.url) + '" target="_blank" rel="noopener">' +
+  function htmlRedes(botones, compacto) {
+    return botones.map(function (b) {
+      return '<a class="asesora__red asesora__red--' + b.clase + (compacto ? " asesora__red--compacta" : "") + '" href="' + esc(b.url) + '" target="_blank" rel="noopener" aria-label="Abrir ' + esc(b.etiqueta) + '">' +
         b.icono + "<span>" + esc(b.etiqueta) + "</span></a>";
     }).join("");
-    contenedor.hidden = botones.length === 0;
+  }
+
+  function pintarPresentacion() {
+    var caja = document.getElementById("asesora-caja");
+    if (!caja) return;
+
+    var p = marca.presentacion || {};
+    var poner = function (id, valor) {
+      var nodo = document.getElementById(id);
+      if (nodo && valor) nodo.textContent = valor;
+    };
+    poner("asesora-sello", p.sello || marca.sello);
+    poner("asesora-etiqueta", p.etiqueta);
+    poner("asesora-nombre", p.nombre || marca.nombre);
+    poner("asesora-cargo", p.cargo || marca.rol);
+    var nombreRedes = p.nombre || marca.nombre || "Geraldine";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-redes-toggle]"), function (boton) {
+      boton.setAttribute("aria-label", "Mostrar redes de " + nombreRedes);
+    });
+
+    var nota = document.getElementById("asesora-nota");
+    if (nota) {
+      nota.textContent = p.nota || "";
+      nota.hidden = !p.nota;
+    }
+
+    var botones = botonesRedes();
+    ["asesora-redes", "portada-redes", "redes-desplegable"].forEach(function (id) {
+      var contenedor = document.getElementById(id);
+      if (!contenedor) return;
+      contenedor.innerHTML = htmlRedes(botones, id !== "asesora-redes");
+      contenedor.hidden = botones.length === 0;
+    });
   }
 
   /* ---------- filtros ---------- */
@@ -426,10 +442,13 @@
     if (inm.banos) datos.push("<li>" + ICONOS.bano + " " + esc(inm.banos) + " baños</li>");
     if (inm.metros) datos.push("<li>" + ICONOS.area + " " + esc(inm.metros) + " m²</li>");
 
-    var pie = inm.disponible
-      ? '<button class="boton-mini" type="button" data-lista="' + esc(inm.id) + '" aria-pressed="' + (enLista ? "true" : "false") + '">' +
-          (enLista ? "En tu lista" : "+ Mi lista") + "</button>"
-      : '<span class="tarjeta__no-disponible">No disponible</span>';
+    var acciones = '<div class="tarjeta__acciones">' +
+      '<button class="boton-mini boton-mini--ver" type="button" data-abrir="' + esc(inm.id) + '" aria-label="Ver inmueble: ' + esc(inm.titulo) + '">Ver inmueble</button>' +
+      (inm.disponible
+        ? '<button class="boton-mini" type="button" data-lista="' + esc(inm.id) + '" aria-pressed="' + (enLista ? "true" : "false") + '" aria-label="' + (enLista ? "Quitar " + esc(inm.titulo) + " de mi lista" : "Agregar " + esc(inm.titulo) + " a mi lista") + '">' +
+            (enLista ? "En tu lista" : "+ Mi lista") + "</button>"
+        : '<span class="tarjeta__no-disponible">No disponible</span>') +
+      "</div>";
 
     return '<article class="tarjeta' + (inm.disponible ? "" : " tarjeta--" + inm.estadoClave) + '">' +
       '<a class="tarjeta__media" href="' + esc(url) + '" data-abrir="' + esc(inm.id) + '" aria-label="Ver la ficha de ' + esc(inm.titulo) + '">' +
@@ -448,7 +467,7 @@
         '<ul class="tarjeta__datos">' + datos.join("") + "</ul>" +
         '<div class="tarjeta__pie">' +
           '<p class="tarjeta__precio">' + esc(textoPrecio(inm)) + "</p>" +
-          pie +
+          acciones +
         "</div>" +
       "</div>" +
     "</article>";
@@ -530,6 +549,7 @@
       '<div class="detalle__caja">' +
         '<div class="detalle__barra">' +
           '<span class="sello sello--' + e.tono + '">' + esc(e.etiqueta) + "</span>" +
+          '<button class="dialogo__ver-propiedades" type="button" data-ir-propiedades>Ver propiedades</button>' +
           '<button class="cerrar" type="button" data-cerrar aria-label="Cerrar la ficha">' + ICONOS.cerrar + "</button>" +
         "</div>" +
         '<div class="galeria">' +
@@ -618,6 +638,10 @@
         boton.textContent = dentro ? "Quitar de mi lista" : "Agregar a mi lista";
       }
       boton.setAttribute("aria-pressed", dentro ? "true" : "false");
+      if (boton.classList.contains("boton-mini") && boton.closest(".tarjeta")) {
+        var inmueble = buscar(id);
+        if (inmueble) boton.setAttribute("aria-label", (dentro ? "Quitar " : "Agregar ") + inmueble.titulo + " " + (dentro ? "de" : "a") + " mi lista");
+      }
     });
   }
 
@@ -668,6 +692,7 @@
       '<div class="panel__caja">' +
         '<div class="panel__cabecera">' +
           '<h2 id="lista-titulo">Mi lista <span class="panel__cuenta">(' + items.length + ")</span></h2>" +
+          '<button class="dialogo__ver-propiedades" type="button" data-ir-propiedades>Ver propiedades</button>' +
           '<button class="cerrar" type="button" data-cerrar-lista aria-label="Cerrar la lista">' + ICONOS.cerrar + "</button>" +
         "</div>" +
         '<div class="panel__cuerpo">' + cuerpo + "</div>" +
@@ -763,13 +788,51 @@
 
   document.getElementById("abrir-lista").addEventListener("click", abrirPanelLista);
 
+  function cerrarRedes() {
+    var menu = document.getElementById("redes-desplegable");
+    if (menu) menu.hidden = true;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-redes-toggle]"), function (boton) {
+      var nombre = boton.textContent.trim() || "Geraldine";
+      boton.setAttribute("aria-expanded", "false");
+      boton.setAttribute("aria-label", "Mostrar redes de " + nombre);
+    });
+  }
+
+  function alternarRedes() {
+    var menu = document.getElementById("redes-desplegable");
+    if (!menu || !menu.children.length) return;
+    var abrir = menu.hidden;
+    menu.hidden = !abrir;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-redes-toggle]"), function (control) {
+      var nombre = control.textContent.trim() || "Geraldine";
+      control.setAttribute("aria-expanded", abrir ? "true" : "false");
+      control.setAttribute("aria-label", (abrir ? "Ocultar redes de " : "Mostrar redes de ") + nombre);
+    });
+  }
+
+  function verPropiedades() {
+    cerrarRedes();
+    if (dialogoDetalle.open) cerrarDetalle();
+    if (panelLista.open) cerrarPanelLista();
+    var rejilla = document.getElementById("rejilla");
+    if (rejilla) rejilla.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.getElementById("ver-propiedades").addEventListener("click", verPropiedades);
+
   document.addEventListener("click", function (e) {
+    var redesToggle = e.target.closest("[data-redes-toggle]");
+    if (redesToggle) { alternarRedes(); return; }
+    if (!e.target.closest("#redes-desplegable")) cerrarRedes();
+
     var abrir = e.target.closest("[data-abrir]");
     if (abrir && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
       e.preventDefault();
       abrirDetalle(abrir.getAttribute("data-abrir"), true);
       return;
     }
+
+    if (e.target.closest("[data-ir-propiedades]")) { verPropiedades(); return; }
 
     if (e.target.closest("[data-cerrar]")) { cerrarDetalle(); return; }
 
@@ -818,6 +881,10 @@
     }
   });
 
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") cerrarRedes();
+  });
+
   dialogoDetalle.addEventListener("cancel", function (e) {
     e.preventDefault();
     cerrarDetalle();
@@ -838,4 +905,14 @@
   pintarCatalogo();
   actualizarContador();
   sincronizarConUrl();
+
+  function retirarPrecargador() {
+    var precargador = document.getElementById("precargador");
+    if (!precargador || precargador.hidden) return;
+    precargador.classList.add("precargador--salida");
+    window.setTimeout(function () { precargador.hidden = true; }, 220);
+  }
+
+  window.setTimeout(retirarPrecargador, 5000);
+  retirarPrecargador();
 })();
