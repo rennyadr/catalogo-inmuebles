@@ -306,8 +306,8 @@
 
     var nota = document.getElementById("asesora-nota");
     if (nota) {
-      if (p.nota) nota.textContent = p.nota;
-      else nota.hidden = true;
+      nota.textContent = p.nota || "";
+      nota.hidden = !p.nota;
     }
 
     var botones = [];
