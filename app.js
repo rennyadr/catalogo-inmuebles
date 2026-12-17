@@ -446,7 +446,7 @@
       '<button class="boton-mini boton-mini--ver" type="button" data-abrir="' + esc(inm.id) + '" aria-label="Ver inmueble: ' + esc(inm.titulo) + '">Ver inmueble</button>' +
       (inm.disponible
         ? '<button class="boton-mini" type="button" data-lista="' + esc(inm.id) + '" aria-pressed="' + (enLista ? "true" : "false") + '" aria-label="' + (enLista ? "Quitar " + esc(inm.titulo) + " de mi lista" : "Agregar " + esc(inm.titulo) + " a mi lista") + '">' +
-            (enLista ? "En tu lista" : "+ Mi lista") + "</button>"
+            (enLista ? "✓ En mi lista" : "Agregar a mi lista") + "</button>"
         : '<span class="tarjeta__no-disponible">No disponible</span>') +
       "</div>";
 
@@ -633,7 +633,7 @@
       var id = boton.getAttribute("data-lista");
       var dentro = estado.lista.indexOf(id) !== -1;
       if (boton.classList.contains("boton-mini")) {
-        boton.textContent = dentro ? "En tu lista" : "+ Mi lista";
+        boton.textContent = dentro ? "✓ En mi lista" : "Agregar a mi lista";
       } else {
         boton.textContent = dentro ? "Quitar de mi lista" : "Agregar a mi lista";
       }
@@ -812,7 +812,8 @@
 
   function verPropiedades() {
     cerrarRedes();
-    if (dialogoDetalle.open) {
+    var cerrarFicha = dialogoDetalle.open;
+    if (cerrarFicha) {
       if (typeof dialogoDetalle.close === "function") dialogoDetalle.close();
       else dialogoDetalle.removeAttribute("open");
       document.title = tituloOriginal;
@@ -821,8 +822,17 @@
     }
     if (panelLista.open) cerrarPanelLista();
 
-    var rejilla = document.getElementById("rejilla");
-    if (rejilla) rejilla.scrollIntoView({ behavior: "smooth", block: "start" });
+    function desplazarAPropiedades() {
+      var rejilla = document.getElementById("rejilla");
+      if (rejilla) rejilla.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (cerrarFicha) {
+      window.setTimeout(function () {
+        window.requestAnimationFrame(desplazarAPropiedades);
+      }, 250);
+    } else {
+      desplazarAPropiedades();
+    }
   }
 
   document.getElementById("ver-propiedades").addEventListener("click", verPropiedades);
