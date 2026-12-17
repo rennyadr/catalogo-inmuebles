@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Geraldine Barrios · Inmuebles en venta</title>
-  <meta name="description" content="Catálogo de apartamentos, casas y townhouses en venta. Arma tu lista y envíala por WhatsApp.">
+  <title>Geraldine Barrios · Inmuebles en venta y alquiler</title>
+  <meta name="description" content="Apartamentos, casas y townhouses en venta y alquiler en Caracas y Miranda. Mira la ficha de cada inmueble y escríbeme por WhatsApp.">
   <meta name="theme-color" content="#15181d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315181d'/%3E%3Cpath d='M18 34l14-12 14 12v14H18z' fill='%23f7f4ee'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="estilos.css">
@@ -32,19 +32,28 @@
     <img class="portada__foto" id="portada-foto" alt="" width="1600" height="900">
     <div class="portada__velo" aria-hidden="true"></div>
     <div class="contenedor portada__texto">
-      <p class="etiqueta" id="portada-etiqueta">Venta · Caracas y Miranda</p>
-      <h1 id="portada-titulo">El espacio donde empieza tu próxima etapa</h1>
-      <p class="portada__bajada" id="portada-bajada">Apartamentos, casas y townhouses revisados uno por uno. Arma tu lista y envíamela por WhatsApp.</p>
+      <p class="etiqueta" id="portada-etiqueta">Venta y alquiler · Caracas y Miranda</p>
+      <h1 class="portada__titulo" id="portada-titulo">El espacio donde empieza tu próxima etapa</h1>
+      <p class="portada__bajada" id="portada-bajada">Apartamentos, casas y townhouses revisados uno por uno. Abre la ficha que te guste y escríbeme por WhatsApp.</p>
     </div>
   </section>
 
   <main class="contenedor" id="catalogo">
     <section class="filtros" aria-label="Filtros del catálogo">
-      <div class="filtros__tipos" id="filtro-tipo" role="group" aria-label="Tipo de inmueble"></div>
-      <label class="filtros__precio">
-        <span class="filtros__precio-label">Precio</span>
-        <select id="filtro-precio"></select>
-      </label>
+      <div class="filtros__grupo">
+        <span class="filtros__label" id="label-operacion">Operación</span>
+        <div class="segmento" id="filtro-operacion" role="group" aria-labelledby="label-operacion"></div>
+      </div>
+      <div class="filtros__grupo">
+        <span class="filtros__label" id="label-tipo">Tipo de inmueble</span>
+        <div class="chips" id="filtro-tipo" role="group" aria-labelledby="label-tipo"></div>
+      </div>
+      <div class="filtros__grupo filtros__grupo--precio">
+        <label class="filtros__precio" for="filtro-precio">
+          <span class="filtros__label">Precio</span>
+          <select id="filtro-precio"></select>
+        </label>
+      </div>
     </section>
 
     <p class="resumen" id="resumen" role="status"></p>
@@ -53,7 +62,7 @@
 
     <div class="vacio" id="vacio" hidden>
       <p class="vacio__titulo">No hay inmuebles con esos filtros.</p>
-      <p class="vacio__texto">Prueba con otro tipo de inmueble o con un rango de precio más amplio.</p>
+      <p class="vacio__texto">Prueba con otra operación, otro tipo de inmueble o un rango de precio más amplio.</p>
       <button class="boton boton--linea" type="button" id="limpiar-filtros">Ver todo el catálogo</button>
     </div>
   </main>
@@ -67,14 +76,14 @@
       <a class="pie__wa" id="pie-wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     </div>
     <div class="contenedor">
-      <p class="pie__nota" id="pie-nota">Los precios están expresados en dólares y pueden cambiar sin previo aviso. Las fotos de este catálogo de demostración son de Unsplash.</p>
+      <p class="pie__nota" id="pie-nota"></p>
     </div>
   </footer>
 
   <!-- Ficha del inmueble -->
   <dialog class="detalle" id="detalle" aria-labelledby="detalle-titulo"></dialog>
 
-  <!-- Lista / carrito -->
+  <!-- Lista de la visita -->
   <dialog class="panel" id="panel-lista" aria-labelledby="lista-titulo"></dialog>
 
   <script src="inmuebles.js"></script>
