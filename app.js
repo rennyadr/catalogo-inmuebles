@@ -21,6 +21,7 @@
   var inmuebles = (Array.isArray(datos.inmuebles) ? datos.inmuebles : []).map(preparar);
 
   var NOTA_LISTA = "La lista vive solo en esta visita: si recargas la página, se vacía.";
+  var TEXTO_AGREGAR = '<span aria-hidden="true">+</span> Agregar a mi lista';
   var ORDEN_OPERACIONES = ["Venta", "Alquiler"];
 
   var estado = { operacion: "Todas", tipo: "Todos", rango: 0, lista: [] };
@@ -37,6 +38,7 @@
     cerrar: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     basura: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>',
     enlace: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>',
+    ojo: '<svg viewBox="0 0 24 24" width="14" height="14" style="margin-right:4px;vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>',
     wa: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.7-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.5-1 .1-.2 0-.3 0-.4l-.8-1.8c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.3s.9 2.6 1 2.8c.1.2 1.8 2.8 4.4 3.8 1.6.6 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.5-.4z"/></svg>',
     instagram: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-2.7v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.2a5.4 5.4 0 0 0-.8-.1 5.2 5.2 0 1 0 5.2 5.2V8.6a6.6 6.6 0 0 0 3.5 1V7a4.1 4.1 0 0 1-3.4-3.9V2z"/></svg>'
@@ -443,10 +445,10 @@
     if (inm.metros) datos.push("<li>" + ICONOS.area + " " + esc(inm.metros) + " m²</li>");
 
     var acciones = '<div class="tarjeta__acciones">' +
-      '<button class="boton-mini boton-mini--ver" type="button" data-abrir="' + esc(inm.id) + '" aria-label="Ver inmueble: ' + esc(inm.titulo) + '">Ver inmueble</button>' +
+      '<button class="boton-mini boton-mini--ver" type="button" data-abrir="' + esc(inm.id) + '" aria-label="Ver inmueble: ' + esc(inm.titulo) + '">' + ICONOS.ojo + ' Ver inmueble</button>' +
       (inm.disponible
         ? '<button class="boton-mini" type="button" data-lista="' + esc(inm.id) + '" aria-pressed="' + (enLista ? "true" : "false") + '" aria-label="' + (enLista ? "Quitar " + esc(inm.titulo) + " de mi lista" : "Agregar " + esc(inm.titulo) + " a mi lista") + '">' +
-            (enLista ? "✓ En mi lista" : "Agregar a mi lista") + "</button>"
+            (enLista ? "✓ En mi lista" : TEXTO_AGREGAR) + "</button>"
         : '<span class="tarjeta__no-disponible">No disponible</span>') +
       "</div>";
 
@@ -542,7 +544,7 @@
 
     var accionLista = inm.disponible
       ? '<button class="boton boton--linea boton--ancho" type="button" data-lista="' + esc(inm.id) + '" aria-pressed="' + (enLista ? "true" : "false") + '">' +
-          (enLista ? "Quitar de mi lista" : "Agregar a mi lista") + "</button>"
+          (enLista ? "Quitar de mi lista" : TEXTO_AGREGAR) + "</button>"
       : '<button class="boton boton--linea boton--ancho" type="button" data-catalogo>Ver el catálogo completo</button>';
 
     dialogoDetalle.innerHTML =
@@ -633,9 +635,9 @@
       var id = boton.getAttribute("data-lista");
       var dentro = estado.lista.indexOf(id) !== -1;
       if (boton.classList.contains("boton-mini")) {
-        boton.textContent = dentro ? "✓ En mi lista" : "Agregar a mi lista";
+        boton.innerHTML = dentro ? "✓ En mi lista" : TEXTO_AGREGAR;
       } else {
-        boton.textContent = dentro ? "Quitar de mi lista" : "Agregar a mi lista";
+        boton.innerHTML = dentro ? "Quitar de mi lista" : TEXTO_AGREGAR;
       }
       boton.setAttribute("aria-pressed", dentro ? "true" : "false");
       if (boton.classList.contains("boton-mini") && boton.closest(".tarjeta")) {
