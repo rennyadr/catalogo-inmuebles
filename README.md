@@ -151,7 +151,67 @@ visitante: no hay `localStorage`, ni cookies, ni claves dentro del código.
 
 ---
 
-## 9. Publicar los cambios
+## 9. Fotos con carga diferida
+
+Las fotos no se descargan todas al abrir la página. Cada foto se pide cuando
+la tarjeta se acerca a la pantalla (unos 500 px antes de que se vea) y, dentro
+de la ficha, cuando la miniatura entra en pantalla. Al abrir la ficha solo se
+pide la foto grande y las miniaturas que se ven.
+
+Mientras una foto llega, en su lugar se ve un fondo claro con un brillo suave.
+El espacio ya está reservado, así que la página no salta cuando las fotos
+aparecen. En teléfono con datos móviles esto ahorra la mayor parte de la
+descarga: la primera pantalla pide solo la portada y las primeras tarjetas.
+
+Si algún día una foto no carga, el espacio queda con el fondo claro y el texto
+alternativo, sin romper la tarjeta.
+
+Los enlaces de las fotos siguen siendo los mismos de `fotos`. Las de Unsplash
+se piden al tamaño que se muestra: 800 px en la tarjeta, 200 px en las
+miniaturas y 1400 px en la foto grande de la ficha.
+
+---
+
+## 10. Bloque de la asesora y redes sociales
+
+Debajo del catálogo hay un bloque de presentación con el nombre, el cargo y los
+iconos de contacto. Se edita en `marca.presentacion` dentro de `inmuebles.js`:
+
+```js
+presentacion: {
+  etiqueta: "Tu asesora",
+  nombre: "Geraldine Barrios",
+  cargo: "Asesora inmobiliaria de Re/Max VIP Chacao",
+  sello: "GB",
+  nota: "Acompaño la compra, la venta y el alquiler de inmuebles en Caracas y Miranda. …",
+  redes: {
+    whatsapp: "584127059771",
+    instagram: "https://www.instagram.com/geraldine.remaxvip/",
+    tiktok: "https://www.tiktok.com/@geraldine.remaxvip"
+  }
+}
+```
+
+- **Los iconos aparecen solo si el enlace está puesto.** Si `instagram` o
+  `tiktok` están en `""`, esos botones no salen en la página; no queda hueco ni
+  icono apagado.
+- **Se pega el enlace completo**, por ejemplo
+  `"https://www.instagram.com/usuario"`. No hace falta el usuario solo, y el
+  catálogo no arma direcciones por su cuenta: si el texto no empieza por
+  `http://` o `https://`, ese icono no se muestra.
+- **WhatsApp** sale del número en `redes.whatsapp` (solo dígitos, con código de
+  país). Si se deja vacío, se usa `marca.whatsapp`.
+- **`nota`** es el texto corto de presentación. Si se deja vacía, no se muestra.
+- **`etiqueta`, `nombre`, `cargo` y `sello`** son textos; si se quitan, se usan
+  los de la marca.
+
+Ahora mismo están puestos Instagram y TikTok de Geraldine. Si algún día cambia
+un usuario, se cambia ese enlace y el icono sigue igual; si se borra, el icono
+desaparece.
+
+---
+
+## 11. Publicar los cambios
 
 1. Edita `inmuebles.js` en GitHub (botón del lápiz) o en tu computadora.
 2. Guarda el cambio con el botón verde **Commit changes**.
@@ -168,7 +228,7 @@ git push
 
 ---
 
-## 10. Qué no tiene esta página, a propósito
+## 12. Qué no tiene esta página, a propósito
 
 - **No hay panel de administración** ni contraseña dentro del código. Los datos
   se editan en `inmuebles.js`, a la vista, sin claves que se puedan filtrar.

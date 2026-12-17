@@ -1011,6 +1011,138 @@ button { font: inherit; color: inherit; }
   text-align: center;
 }
 
+/* ---------- Fotos con carga diferida ---------- */
+
+/* Mientras la foto no llega se ve un fondo con un brillo suave, en el mismo
+   espacio que va a ocupar la imagen. Cuando termina de cargar, el brillo se
+   apaga y queda la foto. */
+
+.foto-diferida {
+  background-color: #e2dbcd;
+  background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, 0) 65%);
+  background-size: 240% 100%;
+  background-repeat: no-repeat;
+  color: transparent;
+  font-size: 0;
+  animation: foto-brillo 1.5s ease-in-out infinite;
+}
+
+.foto-diferida.foto--cargada,
+.foto-diferida.foto--error {
+  animation: none;
+  background-image: none;
+}
+
+.foto-diferida.foto--error { background-color: #ded7c9; }
+
+@keyframes foto-brillo {
+  0% { background-position: 120% 0; }
+  100% { background-position: -40% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto-diferida { animation: none; }
+}
+
+/* ---------- Bloque de la asesora ---------- */
+
+.asesora { padding: 10px 0 34px; }
+
+.asesora__caja {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "sello texto"
+    "redes redes";
+  gap: 14px 14px;
+  padding: 20px 18px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--papel);
+  box-shadow: var(--sombra);
+}
+
+.asesora__sello {
+  grid-area: sello;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--tinta);
+  color: var(--arena);
+  font-family: var(--fuente-titulo);
+  font-size: 18px;
+  letter-spacing: .02em;
+}
+
+.asesora__texto { grid-area: texto; min-width: 0; }
+
+.asesora__etiqueta {
+  margin: 0;
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+}
+
+.asesora__nombre {
+  margin: 2px 0 0;
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+
+.asesora__cargo {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--terracota);
+}
+
+.asesora__nota {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--tinta-suave);
+}
+
+.asesora__redes {
+  grid-area: redes;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.asesora__red {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--arena);
+  color: var(--tinta);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.asesora__red:hover { background: var(--papel); border-color: var(--linea-fuerte); }
+
+.asesora__red--whatsapp {
+  background: var(--verde-claro);
+  border-color: transparent;
+  color: var(--verde);
+}
+
+.asesora__red--whatsapp:hover { background: #dbe8e1; border-color: transparent; }
+
+.asesora__red svg { flex: 0 0 auto; }
+
 /* ---------- Pantallas más grandes ---------- */
 
 @media (min-width: 600px) {
@@ -1019,6 +1151,16 @@ button { font: inherit; color: inherit; }
   .detalle__acciones { flex-direction: row; }
   .detalle__acciones .boton { flex: 1 1 0; }
   .pie__fila { flex-direction: row; align-items: center; justify-content: space-between; }
+
+  .asesora__caja {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "sello texto redes";
+    align-items: center;
+    gap: 8px 18px;
+    padding: 24px 26px;
+  }
+
+  .asesora__redes { justify-content: flex-end; }
 }
 
 @media (min-width: 900px) {

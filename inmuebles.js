@@ -40,7 +40,25 @@ window.CATALOGO = {
       bajada: "Apartamentos, casas y townhouses revisados uno por uno. Abre la ficha que te guste y escríbeme por WhatsApp."
     },
 
-    pie: "Catálogo de demostración: los inmuebles, precios y fotos son de ejemplo. Los precios están en dólares y pueden cambiar sin previo aviso."
+    pie: "Catálogo de demostración: los inmuebles, precios y fotos son de ejemplo. Los precios están en dólares y pueden cambiar sin previo aviso.",
+
+    /* Bloque de presentación, el que va debajo del catálogo.
+       Los campos vacíos no se muestran: si "instagram" o "tiktok" están en "",
+       esos iconos no salen en la página. Cuando tengas los enlaces, pega la
+       dirección completa (ej. "https://www.instagram.com/usuario"), no solo
+       el nombre de usuario. */
+    presentacion: {
+      etiqueta: "Tu asesora",
+      nombre: "Geraldine Barrios",
+      cargo: "Asesora inmobiliaria de Re/Max VIP Chacao",
+      sello: "GB",
+      nota: "Acompaño la compra, la venta y el alquiler de inmuebles en Caracas y Miranda. Escríbeme por WhatsApp y vemos juntos las opciones que mejor se ajusten a lo que buscas.",
+      redes: {
+        whatsapp: "584127059771",   // solo dígitos, con código de país
+        instagram: "https://www.instagram.com/geraldine.remaxvip/",
+        tiktok: "https://www.tiktok.com/@geraldine.remaxvip"
+      }
+    }
   },
 
   /* Rangos del filtro de precio. Hay una lista para cada operación:

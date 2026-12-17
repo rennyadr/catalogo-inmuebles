@@ -37,7 +37,9 @@
     cerrar: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     basura: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>',
     enlace: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>',
-    wa: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.7-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.5-1 .1-.2 0-.3 0-.4l-.8-1.8c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.3s.9 2.6 1 2.8c.1.2 1.8 2.8 4.4 3.8 1.6.6 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.5-.4z"/></svg>'
+    wa: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.7-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.5-1 .1-.2 0-.3 0-.4l-.8-1.8c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.3s.9 2.6 1 2.8c.1.2 1.8 2.8 4.4 3.8 1.6.6 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.5-.4z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-2.7v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.2a5.4 5.4 0 0 0-.8-.1 5.2 5.2 0 1 0 5.2 5.2V8.6a6.6 6.6 0 0 0 3.5 1V7a4.1 4.1 0 0 1-3.4-3.9V2z"/></svg>'
   };
 
   function esc(texto) {
@@ -108,6 +110,71 @@
       }
     } catch (e) { /* ruta relativa: se usa tal cual */ }
     return url;
+  }
+
+  /* ---------- fotos: carga diferida ---------- */
+
+  /* Las fotos no se piden al abrir la página: se piden cuando la tarjeta se
+     acerca a la pantalla (500 px antes) o cuando se abre la ficha. Mientras
+     tanto se ve un fondo con brillo en el mismo espacio, así no salta el
+     diseño. El espacio ya está reservado por el CSS (aspect-ratio) y por los
+     atributos width/height. */
+
+  var MARGEN_FOTOS = "500px 0px";
+  var observadorFotos = null;
+
+  function observadorDeFotos() {
+    if (observadorFotos) return observadorFotos;
+    if (typeof window.IntersectionObserver !== "function") return null;
+    observadorFotos = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        observadorFotos.unobserve(entrada.target);
+        cargarFoto(entrada.target);
+      });
+    }, { rootMargin: MARGEN_FOTOS, threshold: 0 });
+    return observadorFotos;
+  }
+
+  function cargarFoto(img) {
+    var fuente = img.getAttribute("data-src");
+    if (!fuente) return;
+    img.removeAttribute("data-src");
+    img.src = fuente;
+  }
+
+  function prepararFotos(raiz) {
+    if (!raiz) return;
+    Array.prototype.forEach.call(raiz.querySelectorAll("img.foto-diferida"), function (img) {
+      if (img.hasAttribute("data-preparada")) return;
+      img.setAttribute("data-preparada", "1");
+      if (img.complete && img.naturalWidth > 0) img.classList.add("foto--cargada");
+      img.addEventListener("load", function () { img.classList.add("foto--cargada"); });
+      img.addEventListener("error", function () { img.classList.add("foto--error"); });
+      if (!img.getAttribute("data-src")) return;
+      var observador = observadorDeFotos();
+      if (observador) observador.observe(img);
+      else cargarFoto(img);
+    });
+  }
+
+  function olvidarFotos(raiz) {
+    if (!raiz || !observadorFotos) return;
+    Array.prototype.forEach.call(raiz.querySelectorAll("img[data-src]"), function (img) {
+      observadorFotos.unobserve(img);
+    });
+  }
+
+  /* Arma una <img> sin dirección todavía: la foto se pide después. */
+  function fotoDiferida(url, ancho, opciones) {
+    var src = foto(url, ancho);
+    if (!src) return "";
+    var o = opciones || {};
+    var attrs = ' class="foto-diferida' + (o.clase ? " " + o.clase : "") + '"';
+    attrs += ' data-src="' + esc(src) + '"';
+    attrs += ' alt="' + esc(o.alt || "") + '"';
+    if (o.ancho && o.alto) attrs += ' width="' + esc(o.ancho) + '" height="' + esc(o.alto) + '"';
+    return "<img" + attrs + ' loading="lazy" decoding="async">';
   }
 
   function primerNombre() {
@@ -211,6 +278,63 @@
     tituloOriginal = document.title;
   }
 
+  /* ---------- bloque de la asesora ---------- */
+
+  /* Solo se acepta un enlace completo (https://...). Si el campo está vacío
+     o no es un enlace, ese icono no aparece: no se arman direcciones a mano. */
+  function enlaceSocial(valor) {
+    var texto = String(valor == null ? "" : valor).trim();
+    if (!/^https?:\/\//i.test(texto)) return "";
+    return texto;
+  }
+
+  function pintarPresentacion() {
+    var caja = document.getElementById("asesora-caja");
+    if (!caja) return;
+
+    var p = marca.presentacion || {};
+    var redes = p.redes || {};
+
+    var poner = function (id, valor) {
+      var nodo = document.getElementById(id);
+      if (nodo && valor) nodo.textContent = valor;
+    };
+    poner("asesora-sello", p.sello || marca.sello);
+    poner("asesora-etiqueta", p.etiqueta);
+    poner("asesora-nombre", p.nombre || marca.nombre);
+    poner("asesora-cargo", p.cargo || marca.rol);
+
+    var nota = document.getElementById("asesora-nota");
+    if (nota) {
+      if (p.nota) nota.textContent = p.nota;
+      else nota.hidden = true;
+    }
+
+    var botones = [];
+    var numero = String(redes.whatsapp || marca.whatsapp || "").replace(/\D/g, "");
+    if (numero) {
+      botones.push({
+        clase: "whatsapp",
+        etiqueta: "WhatsApp",
+        url: "https://wa.me/" + numero + "?text=" +
+          encodeURIComponent("Hola " + primerNombre() + ", vi tu catálogo de inmuebles y quisiera más información."),
+        icono: ICONOS.wa
+      });
+    }
+    var instagram = enlaceSocial(redes.instagram);
+    if (instagram) botones.push({ clase: "instagram", etiqueta: "Instagram", url: instagram, icono: ICONOS.instagram });
+    var tiktok = enlaceSocial(redes.tiktok);
+    if (tiktok) botones.push({ clase: "tiktok", etiqueta: "TikTok", url: tiktok, icono: ICONOS.tiktok });
+
+    var contenedor = document.getElementById("asesora-redes");
+    if (!contenedor) return;
+    contenedor.innerHTML = botones.map(function (b) {
+      return '<a class="asesora__red asesora__red--' + b.clase + '" href="' + esc(b.url) + '" target="_blank" rel="noopener">' +
+        b.icono + "<span>" + esc(b.etiqueta) + "</span></a>";
+    }).join("");
+    contenedor.hidden = botones.length === 0;
+  }
+
   /* ---------- filtros ---------- */
 
   function rangosDe(operacion) {
@@ -309,7 +433,7 @@
 
     return '<article class="tarjeta' + (inm.disponible ? "" : " tarjeta--" + inm.estadoClave) + '">' +
       '<a class="tarjeta__media" href="' + esc(url) + '" data-abrir="' + esc(inm.id) + '" aria-label="Ver la ficha de ' + esc(inm.titulo) + '">' +
-        '<img class="tarjeta__foto" src="' + esc(foto(principal, 800)) + '" alt="' + esc(inm.titulo) + '" loading="lazy" width="800" height="600">' +
+        fotoDiferida(principal, 800, { clase: "tarjeta__foto", alt: inm.titulo, ancho: 800, alto: 600 }) +
         '<span class="sello sello--' + e.tono + '">' + esc(e.etiqueta) + "</span>" +
         (inm.destacado && inm.disponible ? '<span class="tarjeta__destacado">Destacado</span>' : "") +
         (fotos.length > 1 ? '<span class="tarjeta__fotos">' + fotos.length + " fotos</span>" : "") +
@@ -336,7 +460,9 @@
     var vacio = document.getElementById("vacio");
     var resumen = document.getElementById("resumen");
 
+    olvidarFotos(rejilla);
     rejilla.innerHTML = lista.map(tarjeta).join("");
+    prepararFotos(rejilla);
     vacio.hidden = lista.length > 0;
     rejilla.hidden = lista.length === 0;
 
@@ -388,7 +514,7 @@
 
     var miniaturas = fotos.length > 1 ? '<div class="galeria__miniaturas">' + fotos.map(function (f, i) {
       return '<button class="galeria__miniatura" type="button" data-foto="' + esc(f) + '" aria-current="' + (i === 0 ? "true" : "false") + '" aria-label="Foto ' + (i + 1) + '">' +
-        '<img src="' + esc(foto(f, 200)) + '" alt="" loading="lazy"></button>';
+        fotoDiferida(f, 200, { alt: "" }) + "</button>";
     }).join("") + "</div>" : "";
 
     var accionWa = inm.disponible
@@ -407,7 +533,7 @@
           '<button class="cerrar" type="button" data-cerrar aria-label="Cerrar la ficha">' + ICONOS.cerrar + "</button>" +
         "</div>" +
         '<div class="galeria">' +
-          '<img class="galeria__principal" id="galeria-principal" src="' + esc(foto(principal, 1400)) + '" alt="' + esc(inm.titulo) + '">' +
+          '<img class="galeria__principal foto-diferida" id="galeria-principal" src="' + esc(foto(principal, 1400)) + '" alt="' + esc(inm.titulo) + '" decoding="async" fetchpriority="high">' +
           miniaturas +
         "</div>" +
         '<div class="detalle__cuerpo">' +
@@ -433,6 +559,8 @@
           "</div>" +
         "</div>" +
       "</div>";
+
+    prepararFotos(dialogoDetalle);
 
     if (typeof dialogoDetalle.showModal === "function") {
       if (!dialogoDetalle.open) dialogoDetalle.showModal();
@@ -515,7 +643,7 @@
     } else {
       cuerpo = items.map(function (inm) {
         return '<div class="item-lista">' +
-          '<img class="item-lista__foto" src="' + esc(foto(inm.fotos[0] || "", 200)) + '" alt="" loading="lazy">' +
+          fotoDiferida(inm.fotos[0] || "", 200, { clase: "item-lista__foto", alt: "" }) +
           "<div>" +
             '<p class="item-lista__codigo">' + esc(inm.codigo) + "</p>" +
             '<p class="item-lista__titulo">' + esc(inm.titulo) + "</p>" +
@@ -551,6 +679,8 @@
           '<p class="panel__nota">Aquí no se cobra nada: se abre WhatsApp con tu lista escrita. ' + esc(NOTA_LISTA) + "</p>" +
         "</div>" +
       "</div>";
+
+    prepararFotos(panelLista);
   }
 
   function abrirPanelLista() {
@@ -655,7 +785,10 @@
     var miniatura = e.target.closest("[data-foto]");
     if (miniatura && dialogoDetalle.contains(miniatura)) {
       var principal = document.getElementById("galeria-principal");
-      if (principal) principal.src = foto(miniatura.getAttribute("data-foto"), 1400);
+      if (principal) {
+        principal.classList.remove("foto--cargada");
+        principal.src = foto(miniatura.getAttribute("data-foto"), 1400);
+      }
       Array.prototype.forEach.call(dialogoDetalle.querySelectorAll(".galeria__miniatura"), function (b) {
         b.setAttribute("aria-current", b === miniatura ? "true" : "false");
       });
@@ -700,6 +833,7 @@
   /* ---------- arranque ---------- */
 
   pintarMarca();
+  pintarPresentacion();
   pintarFiltros();
   pintarCatalogo();
   actualizarContador();
