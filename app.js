@@ -347,7 +347,7 @@
       var contenedor = document.getElementById(id);
       if (!contenedor) return;
       contenedor.innerHTML = htmlRedes(botones, id !== "asesora-redes");
-      contenedor.hidden = botones.length === 0;
+      contenedor.hidden = id === "redes-desplegable" || botones.length === 0;
     });
   }
 
