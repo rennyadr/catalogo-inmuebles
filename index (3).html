@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geraldine Barrios · Inmuebles en venta</title>
+  <meta name="description" content="Catálogo de apartamentos, casas y townhouses en venta. Arma tu lista y envíala por WhatsApp.">
+  <meta name="theme-color" content="#15181d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315181d'/%3E%3Cpath d='M18 34l14-12 14 12v14H18z' fill='%23f7f4ee'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="marca" href="#catalogo" aria-label="Ir al catálogo">
+        <span class="marca__sello" id="marca-sello" aria-hidden="true">GB</span>
+        <span class="marca__texto">
+          <span class="marca__nombre" id="marca-nombre">Geraldine Barrios</span>
+          <span class="marca__rol" id="marca-rol">Asesora inmobiliaria</span>
+        </span>
+      </a>
+      <button class="boton-lista" id="abrir-lista" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l1 18-7-4-7 4z"/></svg>
+        <span class="boton-lista__texto">Mi lista</span>
+        <span class="contador" id="contador" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="portada">
+    <img class="portada__foto" id="portada-foto" alt="" width="1600" height="900">
+    <div class="portada__velo" aria-hidden="true"></div>
+    <div class="contenedor portada__texto">
+      <p class="etiqueta" id="portada-etiqueta">Venta · Caracas y Miranda</p>
+      <h1 id="portada-titulo">El espacio donde empieza tu próxima etapa</h1>
+      <p class="portada__bajada" id="portada-bajada">Apartamentos, casas y townhouses revisados uno por uno. Arma tu lista y envíamela por WhatsApp.</p>
+    </div>
+  </section>
+
+  <main class="contenedor" id="catalogo">
+    <section class="filtros" aria-label="Filtros del catálogo">
+      <div class="filtros__tipos" id="filtro-tipo" role="group" aria-label="Tipo de inmueble"></div>
+      <label class="filtros__precio">
+        <span class="filtros__precio-label">Precio</span>
+        <select id="filtro-precio"></select>
+      </label>
+    </section>
+
+    <p class="resumen" id="resumen" role="status"></p>
+
+    <div class="rejilla" id="rejilla"></div>
+
+    <div class="vacio" id="vacio" hidden>
+      <p class="vacio__titulo">No hay inmuebles con esos filtros.</p>
+      <p class="vacio__texto">Prueba con otro tipo de inmueble o con un rango de precio más amplio.</p>
+      <button class="boton boton--linea" type="button" id="limpiar-filtros">Ver todo el catálogo</button>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <div>
+        <p class="pie__nombre" id="pie-nombre">Geraldine Barrios</p>
+        <p class="pie__rol" id="pie-rol">Asesora inmobiliaria · Caracas y Miranda</p>
+      </div>
+      <a class="pie__wa" id="pie-wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <div class="contenedor">
+      <p class="pie__nota" id="pie-nota">Los precios están expresados en dólares y pueden cambiar sin previo aviso. Las fotos de este catálogo de demostración son de Unsplash.</p>
+    </div>
+  </footer>
+
+  <!-- Ficha del inmueble -->
+  <dialog class="detalle" id="detalle" aria-labelledby="detalle-titulo"></dialog>
+
+  <!-- Lista / carrito -->
+  <dialog class="panel" id="panel-lista" aria-labelledby="lista-titulo"></dialog>
+
+  <script src="inmuebles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
