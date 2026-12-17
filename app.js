@@ -812,27 +812,17 @@
 
   function verPropiedades() {
     cerrarRedes();
-    var detalleAbierto = dialogoDetalle.open;
-    var esperarHistorial = detalleAbierto && pila > 0;
-    if (detalleAbierto) cerrarDetalle();
+    if (dialogoDetalle.open) {
+      if (typeof dialogoDetalle.close === "function") dialogoDetalle.close();
+      else dialogoDetalle.removeAttribute("open");
+      document.title = tituloOriginal;
+      pila = 0;
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
     if (panelLista.open) cerrarPanelLista();
 
-    function desplazarAPropiedades() {
-      var rejilla = document.getElementById("rejilla");
-      if (rejilla) rejilla.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    if (!esperarHistorial) {
-      desplazarAPropiedades();
-      return;
-    }
-
-    function alVolver() {
-      window.removeEventListener("popstate", alVolver);
-      window.setTimeout(desplazarAPropiedades, 50);
-    }
-
-    window.addEventListener("popstate", alVolver);
+    var rejilla = document.getElementById("rejilla");
+    if (rejilla) rejilla.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   document.getElementById("ver-propiedades").addEventListener("click", verPropiedades);
