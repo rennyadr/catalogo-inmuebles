@@ -10,7 +10,7 @@
      id          identificador interno, no se muestra (ej. "gb-101")
      codigo      código corto que sí se ve y va en el mensaje de WhatsApp
      titulo      nombre del inmueble
-     tipo        Apartamento · Casa · Townhouse · Anexo · Estudio · Oficina
+     tipo        Apartamento · Casa · Casa adosada · Anexo · Estudio · Oficina
      operacion   "Venta" o "Alquiler"
      estado      "Disponible", "Reservado", "Vendido", "Alquilado"
                  o "No disponible". Los que no están disponibles salen con
@@ -37,7 +37,7 @@ window.CATALOGO = {
       foto: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=75",
       etiqueta: "Venta y alquiler · Caracas y Miranda",
       titulo: "El espacio donde empieza tu próxima etapa",
-      bajada: "Apartamentos, casas y townhouses revisados uno por uno. Abre la ficha que te guste y escríbeme por WhatsApp."
+      bajada: "Apartamentos, casas y casas adosadas revisados uno por uno. Abre la ficha que te guste y escríbeme por WhatsApp."
     },
 
     pie: "Catálogo de demostración: los inmuebles, precios y fotos son de ejemplo. Los precios están en dólares y pueden cambiar sin previo aviso.",
@@ -159,8 +159,8 @@ window.CATALOGO = {
     {
       id: "gb-104",
       codigo: "GB-104",
-      titulo: "Townhouse en Los Teques",
-      tipo: "Townhouse",
+      titulo: "Casa adosada en Los Teques",
+      tipo: "Casa adosada",
       operacion: "Venta",
       estado: "Disponible",
       precio: 96000,
@@ -169,7 +169,7 @@ window.CATALOGO = {
       metros: 140,
       zona: "El Paso",
       ciudad: "Los Teques",
-      descripcion: "Townhouse de tres niveles en conjunto con áreas verdes y control de acceso. Tercer nivel con terraza techada y parrillera. Dos puestos de estacionamiento techados y cuarto de servicio independiente.",
+      descripcion: "Casa adosada de tres niveles en conjunto con áreas verdes y control de acceso. Tercer nivel con terraza techada y parrillera. Dos puestos de estacionamiento techados y cuarto de servicio independiente.",
       fotos: [
         "https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&q=75",
@@ -232,7 +232,7 @@ window.CATALOGO = {
       metros: 55,
       zona: "La Estrella",
       ciudad: "Charallave",
-      descripcion: "Anexo independiente con entrada propia, sala comedor, cocina equipada y habitación con closet. Patio pequeño y puesto de estacionamiento descubierto. Sin condominio. Buena opción para pareja o para alquilar.",
+      descripcion: "Anexo independiente con entrada propia, sala comedor, cocina equipada y habitación con clóset. Patio pequeño y puesto de estacionamiento descubierto. Sin condominio. Buena opción para pareja o para alquilar.",
       fotos: [
         "https://images.unsplash.com/photo-1605774337664-7a846e9cdf17?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1622372738946-62e02505feb3?auto=format&fit=crop&q=75",
@@ -253,7 +253,7 @@ window.CATALOGO = {
       metros: 145,
       zona: "Colinas de Bello Monte",
       ciudad: "Caracas",
-      descripcion: "Penthouse dúplex con terraza de 40 m² y vista a la ciudad. Área social amplia, cocina con isla, habitación principal con baño y walking closet. Incluye tres puestos de estacionamiento y cuarto de servicio.",
+      descripcion: "Penthouse dúplex con terraza de 40 m² y vista a la ciudad. Área social amplia, cocina con isla, habitación principal con baño y vestier. Incluye tres puestos de estacionamiento y cuarto de servicio.",
       fotos: [
         "https://images.unsplash.com/photo-1590788519418-13477cec9650?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&q=75",
@@ -316,7 +316,7 @@ window.CATALOGO = {
       metros: 42,
       zona: "Sabana Grande",
       ciudad: "Caracas",
-      descripcion: "Estudio con cocina abierta, baño completo y closet amplio. Edificio con ascensor, vigilancia y servicio de agua. A dos cuadras del metro, ideal para una persona sola.",
+      descripcion: "Estudio con cocina abierta, baño completo y clóset amplio. Edificio con ascensor, vigilancia y servicio de agua. A dos cuadras del metro, ideal para una persona sola.",
       fotos: [
         "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&q=75",
