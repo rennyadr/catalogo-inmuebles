@@ -323,6 +323,42 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=75"
       ],
       destacado: false
+    },
+    {
+      id: "gb-112",
+      codigo: "GB-112",
+      titulo: "Amplio apartamento en alquiler en calle cerrada, Lomas del Ávila",
+      tipo: "Apartamento",
+      operacion: "Alquiler",
+      estado: "Disponible",
+      precio: 650,
+      habitaciones: 3,
+      banos: 2,
+      metros: 99,
+      zona: "Calle 12, Lomas del Ávila",
+      ciudad: "Caracas",
+      descripcion: "Amplio apartamento en piso bajo, sin amoblar y listo para ocupar, en calle cerrada con vigilancia privada. Incluye 1 puesto de estacionamiento y 1 maletero amplio. Aceptan niños y mascotas. El precio lo fija el propietario y está sujeto a cambios sin previo aviso.",
+      fotos: [
+        "img/apto-lomas-avila-01.jpg",
+        "img/apto-lomas-avila-02.jpg",
+        "img/apto-lomas-avila-03.jpg",
+        "img/apto-lomas-avila-04.jpg",
+        "img/apto-lomas-avila-05.jpg",
+        "img/apto-lomas-avila-06.jpg",
+        "img/apto-lomas-avila-07.jpg",
+        "img/apto-lomas-avila-08.jpg",
+        "img/apto-lomas-avila-09.jpg",
+        "img/apto-lomas-avila-10.jpg",
+        "img/apto-lomas-avila-11.jpg",
+        "img/apto-lomas-avila-12.jpg",
+        "img/apto-lomas-avila-13.jpg",
+        "img/apto-lomas-avila-14.jpg",
+        "img/apto-lomas-avila-15.jpg",
+        "img/apto-lomas-avila-16.jpg",
+        "img/apto-lomas-avila-17.jpg",
+        "img/apto-lomas-avila-18.jpg"
+      ],
+      destacado: true
     }
   ]
 };
