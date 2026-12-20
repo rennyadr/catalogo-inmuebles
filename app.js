@@ -18,7 +18,11 @@
     cerrado: { etiqueta: "No disponible", tono: "cerrado", bloquea: true }
   };
 
-  var inmuebles = (Array.isArray(datos.inmuebles) ? datos.inmuebles : []).map(preparar);
+  /* Las fichas con oculto: true quedan en inmuebles.js pero no se publican:
+     no salen en el catálogo, ni en los filtros, ni en el buscador. */
+  var inmuebles = (Array.isArray(datos.inmuebles) ? datos.inmuebles : [])
+    .filter(function (inm) { return !(inm && inm.oculto); })
+    .map(preparar);
 
   var NOTA_LISTA = "La lista vive solo en esta visita: si recargas la página, se vacía.";
   var TEXTO_AGREGAR = '<span aria-hidden="true">+</span> Agregar a mi lista';
@@ -487,6 +491,7 @@
     prepararFotos(rejilla);
     vacio.hidden = lista.length > 0;
     rejilla.hidden = lista.length === 0;
+    rejilla.classList.toggle("rejilla--una", lista.length === 1);
 
     var disponibles = lista.filter(function (inm) { return inm.disponible; }).length;
     var textoDisponibles = disponibles === 1 ? "1 disponible" : disponibles + " disponibles";

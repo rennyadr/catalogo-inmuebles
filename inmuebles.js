@@ -20,6 +20,9 @@
      fotos       lista de enlaces o rutas locales como "img/foto.jpg".
                  La primera foto es la principal.
      destacado   true para que salga primero mientras esté disponible
+     oculto      true para que la ficha NO se publique en el catálogo.
+                 Los datos quedan guardados en este archivo: solo deja
+                 de mostrarse. Quita la línea para volver a publicarla.
    ========================================================================= */
 
 window.CATALOGO = {
@@ -40,7 +43,7 @@ window.CATALOGO = {
       bajada: "Apartamentos, casas y casas adosadas revisados uno por uno. Abre la ficha que te guste y escríbeme por WhatsApp."
     },
 
-    pie: "Catálogo de demostración: los inmuebles, precios y fotos son de ejemplo. Los precios están en dólares y pueden cambiar sin previo aviso.",
+    pie: "Información publicada por la asesora: los datos, precios y fotos son reales. Los precios están en dólares y pueden cambiar, al igual que la disponibilidad; confirma antes de visitar.",
 
     /* Bloque de presentación, el que va debajo del catálogo.
        Los campos vacíos no se muestran: si "instagram" o "tiktok" están en "",
@@ -112,6 +115,7 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1602028915047-37269d1a73f7?auto=format&fit=crop&q=75"
       ],
+      oculto: true,
       destacado: true
     },
     {
@@ -133,6 +137,7 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&q=75"
       ],
+      oculto: true,
       destacado: false
     },
     {
@@ -154,6 +159,7 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1576698483491-8c43f0862543?auto=format&fit=crop&q=75"
       ],
+      oculto: true,
       destacado: false
     },
     {
@@ -175,6 +181,7 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1613685302957-3a6fc45346ef?auto=format&fit=crop&q=75"
       ],
+      oculto: true,
       destacado: false
     },
     {
@@ -196,6 +203,7 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=75"
       ],
+      oculto: true,
       destacado: true
     },
     {
@@ -217,6 +225,7 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=75"
       ],
+      oculto: true,
       destacado: false
     },
     {
@@ -238,6 +247,7 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1622372738946-62e02505feb3?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1616047006789-b7af5afb8c20?auto=format&fit=crop&q=75"
       ],
+      oculto: true,
       destacado: false
     },
     {
@@ -259,6 +269,7 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?auto=format&fit=crop&q=75"
       ],
+      oculto: true,
       destacado: false
     },
     {
@@ -280,6 +291,7 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&q=75"
       ],
+      oculto: true,
       destacado: true
     },
     {
@@ -301,6 +313,7 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=75"
       ],
+      oculto: true,
       destacado: false
     },
     {
@@ -322,6 +335,7 @@ window.CATALOGO = {
         "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&q=75",
         "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=75"
       ],
+      oculto: true,
       destacado: false
     },
     {

@@ -817,9 +817,9 @@ button { font: inherit; color: inherit; }
 
 .pie__nota {
   margin: 16px 0 0;
-  font-size: 12px;
-  line-height: 1.6;
-  color: rgba(247, 244, 238, .6);
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(247, 244, 238, .72);
 }
 
 /* ---------- Ficha (diálogo) ---------- */
@@ -1539,4 +1539,10 @@ button { font: inherit; color: inherit; }
 @media (max-width: 599px) {
   .visor__caja { padding: 62px 8px 58px; }
   .visor__flecha { width: 38px; height: 38px; }
+}
+
+/* Con una sola ficha publicada, la rejilla se centra y la tarjeta no queda
+   pegada a la izquierda con un hueco al lado. */
+@media (min-width: 600px) {
+  .rejilla--una { grid-template-columns: minmax(0, 420px); justify-content: center; }
 }
