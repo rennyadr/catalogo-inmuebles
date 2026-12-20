@@ -1087,6 +1087,17 @@ button { font: inherit; color: inherit; }
   color: #2c3138;
 }
 
+.detalle__desc p { margin: 0 0 12px; }
+.detalle__desc p:last-child { margin-bottom: 0; }
+
+.detalle__lista {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  list-style: disc outside;
+}
+
+.detalle__lista li { margin: 2px 0; }
+
 .detalle__acciones {
   display: flex;
   flex-direction: column;

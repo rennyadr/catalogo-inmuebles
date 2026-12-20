@@ -55,6 +55,30 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
+  /* La descripción puede traer varios párrafos: cada salto de línea abre un
+     párrafo nuevo, y las líneas que empiezan con guion se muestran como lista. */
+  function descripcionHTML(texto) {
+    var lineas = String(texto == null ? "" : texto).replace(/\r/g, "").split("\n");
+    var html = "";
+    var enLista = false;
+    lineas.forEach(function (linea) {
+      var t = linea.trim();
+      if (!t) {
+        if (enLista) { html += "</ul>"; enLista = false; }
+        return;
+      }
+      if (t.charAt(0) === "-" || t.charAt(0) === "\u2022") {
+        if (!enLista) { html += '<ul class="detalle__lista">'; enLista = true; }
+        html += "<li>" + esc(t.replace(/^[-\u2022]\s*/, "")) + "</li>";
+        return;
+      }
+      if (enLista) { html += "</ul>"; enLista = false; }
+      html += "<p>" + esc(t) + "</p>";
+    });
+    if (enLista) html += "</ul>";
+    return html;
+  }
+
   function limpiar(texto) {
     return String(texto == null ? "" : texto)
       .toLowerCase()
@@ -581,7 +605,7 @@
           '<p class="detalle__precio">' + esc(textoPrecio(inm)) + "<small>" +
             esc(inm.operacionClave === "Alquiler" ? "Alquiler mensual" : "Precio de venta") + "</small></p>" +
           '<ul class="detalle__datos">' + datos.join("") + "</ul>" +
-          '<p class="detalle__desc">' + esc(inm.descripcion) + "</p>" +
+          '<div class="detalle__desc">' + descripcionHTML(inm.descripcion) + "</div>" +
           '<div class="detalle__acciones">' + accionWa + accionLista + "</div>" +
           (inm.disponible ? "" : '<p class="aviso">' + esc(textoNoDisponible(inm)) + "</p>") +
           '<div class="campo-enlace">' +
