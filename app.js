@@ -503,6 +503,7 @@
   /* ---------- ficha ---------- */
 
   var dialogoDetalle = document.getElementById("detalle");
+  var inmuebleActual = null;
   var panelLista = document.getElementById("panel-lista");
 
   function filaDato(etiqueta, valor) {
@@ -519,6 +520,7 @@
   function abrirDetalle(id, empujar) {
     var inm = buscar(id);
     if (!inm) return;
+    inmuebleActual = inm;
     if (panelLista.open) cerrarPanelLista();
 
     var e = ESTADOS[inm.estadoClave];
@@ -844,6 +846,96 @@
 
   document.getElementById("ver-propiedades").addEventListener("click", verPropiedades);
 
+  /* ---------- visor de fotos a pantalla completa ---------- */
+
+  var visor = null;
+  var visorFotos = [];
+  var visorIndice = 0;
+
+  function crearVisor() {
+    if (visor) return visor;
+    visor = document.createElement("dialog");
+    visor.className = "visor";
+    visor.setAttribute("aria-label", "Fotos del inmueble");
+    visor.innerHTML =
+      '<div class="visor__caja">' +
+        '<button class="visor__cerrar" type="button" data-visor-cerrar aria-label="Cerrar la foto">' + ICONOS.cerrar + "</button>" +
+        '<button class="visor__flecha visor__flecha--izq" type="button" data-visor-paso="-1" aria-label="Foto anterior">' + ICONOS.flecha + "</button>" +
+        '<img class="visor__foto" alt="">' +
+        '<button class="visor__flecha visor__flecha--der" type="button" data-visor-paso="1" aria-label="Foto siguiente">' + ICONOS.flecha + "</button>" +
+        '<p class="visor__cuenta" aria-live="polite"></p>' +
+      "</div>";
+    document.body.appendChild(visor);
+
+    visor.addEventListener("click", function (e) {
+      if (e.target.closest("[data-visor-cerrar]")) { cerrarVisor(); return; }
+      var paso = e.target.closest("[data-visor-paso]");
+      if (paso) { visorMover(Number(paso.getAttribute("data-visor-paso"))); return; }
+      if (e.target === visor || (e.target.classList && e.target.classList.contains("visor__caja"))) cerrarVisor();
+    });
+
+    visor.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); visorMover(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); visorMover(1); }
+    });
+
+    var toqueX = null;
+    visor.addEventListener("touchstart", function (e) {
+      toqueX = e.touches.length === 1 ? e.touches[0].clientX : null;
+    }, { passive: true });
+    visor.addEventListener("touchend", function (e) {
+      if (toqueX === null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - toqueX;
+      toqueX = null;
+      if (Math.abs(dx) > 40) visorMover(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    visor.addEventListener("cancel", function (e) { e.preventDefault(); cerrarVisor(); });
+    return visor;
+  }
+
+  function visorPintar() {
+    if (!visor) return;
+    var img = visor.querySelector(".visor__foto");
+    var src = visorFotos[visorIndice] || "";
+    img.src = foto(src, 1800);
+    img.alt = "Foto " + (visorIndice + 1) + " de " + visorFotos.length;
+    visor.querySelector(".visor__cuenta").textContent = (visorIndice + 1) + " / " + visorFotos.length;
+    var sola = visorFotos.length < 2;
+    Array.prototype.forEach.call(visor.querySelectorAll("[data-visor-paso]"), function (b) {
+      b.hidden = sola;
+    });
+  }
+
+  function visorMover(paso) {
+    if (!visorFotos.length) return;
+    visorIndice = (visorIndice + paso + visorFotos.length) % visorFotos.length;
+    visorPintar();
+  }
+
+  function abrirVisor(fotos, indice) {
+    if (!fotos || !fotos.length) return;
+    crearVisor();
+    visorFotos = fotos.slice();
+    var i = Number(indice) || 0;
+    visorIndice = i < 0 ? 0 : (i >= fotos.length ? fotos.length - 1 : i);
+    visorPintar();
+    if (typeof visor.showModal === "function") {
+      if (!visor.open) visor.showModal();
+    } else {
+      visor.setAttribute("open", "");
+    }
+  }
+
+  function cerrarVisor() {
+    if (!visor) return;
+    if (typeof visor.close === "function") {
+      if (visor.open) visor.close();
+    } else {
+      visor.removeAttribute("open");
+    }
+  }
+
   document.addEventListener("click", function (e) {
     var redesToggle = e.target.closest("[data-redes-toggle]");
     if (redesToggle) { alternarRedes(); return; }
@@ -869,6 +961,18 @@
       return;
     }
 
+    var fotoGrande = e.target.closest("#galeria-principal");
+    if (fotoGrande && dialogoDetalle.contains(fotoGrande)) {
+      var marcada = dialogoDetalle.querySelector('.galeria__miniatura[aria-current="true"]');
+      var indiceGrande = 0;
+      if (marcada && inmuebleActual) {
+        var hallado = inmuebleActual.fotos.indexOf(marcada.getAttribute("data-foto"));
+        if (hallado >= 0) indiceGrande = hallado;
+      }
+      abrirVisor(inmuebleActual ? inmuebleActual.fotos : [], indiceGrande);
+      return;
+    }
+
     var miniatura = e.target.closest("[data-foto]");
     if (miniatura && dialogoDetalle.contains(miniatura)) {
       var principal = document.getElementById("galeria-principal");
@@ -879,6 +983,8 @@
       Array.prototype.forEach.call(dialogoDetalle.querySelectorAll(".galeria__miniatura"), function (b) {
         b.setAttribute("aria-current", b === miniatura ? "true" : "false");
       });
+      var indiceMini = inmuebleActual ? inmuebleActual.fotos.indexOf(miniatura.getAttribute("data-foto")) : 0;
+      abrirVisor(inmuebleActual ? inmuebleActual.fotos : [], indiceMini < 0 ? 0 : indiceMini);
       return;
     }
 
