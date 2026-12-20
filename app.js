@@ -558,7 +558,9 @@
           '<button class="cerrar" type="button" data-cerrar aria-label="Cerrar la ficha">' + ICONOS.cerrar + "</button>" +
         "</div>" +
         '<div class="galeria">' +
-          '<img class="galeria__principal foto-diferida" id="galeria-principal" src="' + esc(foto(principal, 1400)) + '" alt="' + esc(inm.titulo) + '" decoding="async" fetchpriority="high">' +
+          '<div class="galeria__marco">' +
+            '<img class="galeria__principal foto-diferida" id="galeria-principal" src="' + esc(foto(principal, 1400)) + '" alt="' + esc(inm.titulo) + '" decoding="async" fetchpriority="high">' +
+          "</div>" +
           miniaturas +
         "</div>" +
         '<div class="detalle__cuerpo">' +

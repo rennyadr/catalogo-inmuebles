@@ -841,9 +841,13 @@ button { font: inherit; color: inherit; }
   flex-direction: column;
   background: var(--papel);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   max-height: 100vh;
+  max-height: 100dvh;
 }
 
 .detalle__barra {
@@ -917,12 +921,27 @@ button { font: inherit; color: inherit; }
 
 .cerrar:hover { background: var(--arena); border-color: var(--linea-fuerte); }
 
-.galeria { background: #ddd6c8; }
+.galeria { flex: 0 0 auto; background: #ddd6c8; }
+
+/* El marco fija la proporcion de la foto principal. La imagen se estira al
+   marco y recorta con object-fit, sin depender de aspect-ratio en la propia
+   <img> (algunos navegadores moviles lo ignoran y deforman la foto). */
+.galeria__marco {
+  position: relative;
+  width: 100%;
+  padding-top: 75%;
+  overflow: hidden;
+  background: #ddd6c8;
+}
 
 .galeria__principal {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .galeria__miniaturas {
@@ -1408,13 +1427,14 @@ button { font: inherit; color: inherit; }
     max-width: calc(100vw - 64px);
     height: auto;
     max-height: 88vh;
+    max-height: 88dvh;
     margin: 6vh auto;
     border-radius: 22px;
     box-shadow: var(--sombra-alta);
   }
 
   .detalle__barra { border-radius: 22px 22px 0 0; }
-  .galeria__principal { aspect-ratio: 16 / 9; max-height: 42vh; }
+  .galeria__marco { padding-top: 56.25%; }
   .detalle__cuerpo { padding: 22px 26px 30px; gap: 14px; }
   .detalle__titulo { font-size: 30px; }
 
