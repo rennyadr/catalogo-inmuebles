@@ -461,6 +461,39 @@
 
   /* ---------- tarjetas ---------- */
 
+  function botonRecorrido(inm) {
+    if (!inm.recorrido) return "";
+    return '<button type="button" class="boton boton-recorrido" data-recorrido="' + esc(inm.id) + '" aria-haspopup="dialog">' +
+      '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2Zm0 20V12L2.8 7M12 12l9.2-5"/></svg>Recorrido virtual</button>';
+  }
+
+  // El visor se carga bajo demanda. Al cerrarlo se libera también el contexto 3D.
+  function abrirRecorrido(id) {
+    var inm = inmuebles.find(function (item) { return item.id === id; });
+    if (!inm || !inm.recorrido) return;
+    var modal = document.createElement("dialog");
+    if (typeof modal.showModal !== "function") {
+      window.location.href = inm.recorrido;
+      return;
+    }
+    var marco = document.createElement("iframe");
+    var nombre = "Recorrido virtual de " + inm.titulo;
+    modal.className = "recorrido";
+    modal.setAttribute("aria-label", nombre);
+    marco.title = nombre;
+    marco.src = inm.recorrido;
+    modal.appendChild(marco);
+    document.body.appendChild(modal);
+    function cerrar() { modal.close(); }
+    window.addEventListener("popstate", cerrar);
+    modal.addEventListener("close", function () {
+      window.removeEventListener("popstate", cerrar);
+      modal.remove();
+    });
+    modal.showModal();
+  }
+
   function tarjeta(inm) {
     var e = ESTADOS[inm.estadoClave];
     var fotos = inm.fotos;
@@ -498,7 +531,7 @@
         '<ul class="tarjeta__datos">' + datos.join("") + "</ul>" +
         '<div class="tarjeta__pie">' +
           '<p class="tarjeta__precio">' + esc(textoPrecio(inm)) + "</p>" +
-          acciones +
+          acciones + botonRecorrido(inm) +
         "</div>" +
       "</div>" +
     "</article>";
@@ -591,6 +624,7 @@
         '<div class="galeria">' +
           '<div class="galeria__marco">' +
             '<img class="galeria__principal foto-diferida" id="galeria-principal" src="' + esc(foto(principal, 1400)) + '" alt="' + esc(inm.titulo) + '" decoding="async" fetchpriority="high">' +
+            botonRecorrido(inm) +
           "</div>" +
           miniaturas +
         "</div>" +
@@ -969,6 +1003,9 @@
     var redesToggle = e.target.closest("[data-redes-toggle]");
     if (redesToggle) { alternarRedes(); return; }
     if (!e.target.closest("#redes-desplegable")) cerrarRedes();
+
+    var recorrido = e.target.closest("[data-recorrido]");
+    if (recorrido) { abrirRecorrido(recorrido.getAttribute("data-recorrido")); return; }
 
     var abrir = e.target.closest("[data-abrir]");
     if (abrir && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {

@@ -19,7 +19,9 @@ ni compilación.
   y abre <http://localhost:8000>.
 
 Todo el contenido se carga desde `inmuebles.js`, así que la página funciona
-incluso abriendo el archivo directamente.
+incluso abriendo el archivo directamente. Para ver la maqueta 3D usa el servidor
+local o GitHub Pages. Al abrir el HTML como archivo, el navegador puede bloquear
+los módulos de Three.js y mostrar solo las fotos.
 
 ---
 
@@ -31,6 +33,7 @@ catalogo-inmuebles/
 ├── inmuebles.js      ← ACÁ SE EDITAN LOS INMUEBLES Y LOS TEXTOS
 ├── estilos.css       Colores, tipografía y diseño
 ├── app.js            Filtros, ficha, enlace directo y lista de WhatsApp
+├── recorrido/        Maqueta de GB-112, controles y Three.js
 ├── img/              Fotos propias de los inmuebles
 └── README.md         Este archivo
 ```
@@ -242,3 +245,25 @@ git push
 - **No hay pagos.** Todo se coordina por WhatsApp.
 
 El sitio es público: cualquiera con el enlace puede verlo, igual que una vitrina.
+
+
+## Recorrido virtual de GB-112
+
+En la tarjeta y en la ficha, **Recorrido virtual** abre una maqueta orientativa
+construida a partir de las fotos. Las dimensiones, las conexiones entre ambientes
+y las posiciones de los elementos son aproximadas. Para corregirlas con un plano,
+edita la geometría en `recorrido/modelo.js` y los puntos de vista en
+`recorrido/visita.js`.
+
+- **Maqueta 3D** permite girar el apartamento y entrar en cada ambiente numerado.
+- En **Recorrer**, arrastra para mirar, usa las flechas de la pantalla o del teclado
+  para moverte. También funcionan WASD para caminar y Q/E para girar.
+- **Fotos** muestra las imágenes originales del ambiente. Cambia de foto con
+  las flechas o deslizando el dedo. Los exteriores solo tienen fotos.
+- Cierra con la X o con Esc para volver al catálogo o a la ficha.
+
+La propiedad opcional `recorrido` de `inmuebles.js` indica el HTML local del
+recorrido. Omite esa propiedad en fichas que carezcan de maqueta propia.
+La versión local de Three.js (0.169.0, licencia MIT en `recorrido/vendor`)
+solo se solicita al abrir la visita. Si WebGL 2 no está disponible se abre
+la galería fotográfica.

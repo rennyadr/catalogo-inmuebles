@@ -19,6 +19,7 @@
      habitaciones, banos, metros, zona, ciudad, descripcion
      fotos       lista de enlaces o rutas locales como "img/foto.jpg".
                  La primera foto es la principal.
+     recorrido   ruta local opcional de la visita virtual de este inmueble
      destacado   true para que salga primero mientras esté disponible
      oculto      true para que la ficha NO se publique en el catálogo.
                  Los datos quedan guardados en este archivo: solo deja
@@ -341,6 +342,7 @@ window.CATALOGO = {
     {
       id: "gb-112",
       codigo: "GB-112",
+      recorrido: "recorrido/gb-112.html",
       titulo: "Amplio apartamento en alquiler en calle cerrada, Lomas del Ávila",
       tipo: "Apartamento",
       operacion: "Alquiler",
