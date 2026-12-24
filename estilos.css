@@ -1557,3 +1557,31 @@ button { font: inherit; color: inherit; }
 @media (min-width: 600px) {
   .rejilla--una { grid-template-columns: minmax(0, 420px); justify-content: center; }
 }
+
+/* Visita virtual opcional en la tarjeta y sobre la foto de la ficha. */
+.boton-recorrido {
+  background: var(--verde);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 16px;
+}
+.boton-recorrido:hover { background: #13382e; }
+.tarjeta__pie .boton-recorrido { width: 100%; }
+.galeria__marco .boton-recorrido {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  box-shadow: 0 3px 14px #0003;
+}
+.recorrido {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  background: var(--arena);
+}
+.recorrido iframe { border: 0; width: 100%; height: 100%; display: block; }
